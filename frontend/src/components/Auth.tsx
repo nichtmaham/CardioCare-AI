@@ -1,10 +1,12 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+
 import { api } from "../controllers/Account";
 import AuthLayout from "../Pages/AuthLayout";
 import AuthFormInput from "../Pages/AuthFormInput";
 import "../Pages/auth.css";
+
 interface AuthProps {
   onLogin: () => void;
 }
@@ -22,12 +24,10 @@ export default function Auth({ onLogin }: AuthProps) {
   const [password, setPassword] = useState("");
 
   const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] =
-    useState<FormErrors>({});
-
+  const [success, setSuccess] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
   const [busy, setBusy] = useState(false);
 
-  // Validate user input before sending it to Flask
   function validateForm(): boolean {
     const errors: FormErrors = {};
 
@@ -47,7 +47,7 @@ export default function Auth({ onLogin }: AuthProps) {
       errors.password = "Please enter your password.";
     } else if (password.length < 8) {
       errors.password =
-        "Your password must contain at least 8 characters.";
+        "Password must contain at least 8 characters.";
     }
 
     setFieldErrors(errors);
@@ -55,23 +55,22 @@ export default function Auth({ onLogin }: AuthProps) {
     return Object.keys(errors).length === 0;
   }
 
-  // Clear an individual field error when edited
   function clearFieldError(field: keyof FormErrors) {
     setFieldErrors((previous) => ({
       ...previous,
-      [field]: undefined,
+      [field]: undefined
     }));
 
     setError("");
   }
 
-  // Connect to the existing authentication API
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (busy) return;
 
     setError("");
+    setSuccess("");
 
     if (!validateForm()) return;
 
@@ -84,17 +83,33 @@ export default function Auth({ onLogin }: AuthProps) {
         {
           name: name.trim(),
           email: email.trim(),
-          password,
+          password
         }
       );
 
+      if (signup) {
+        // Registration succeeds, but do not log in automatically.
+        sessionStorage.removeItem("cardiocare-token");
+
+        setSignup(false);
+        setPassword("");
+        setName("");
+        setFieldErrors({});
+
+        setSuccess(
+          "Account created successfully! Please log in to continue."
+        );
+
+        return;
+      }
+
+      // Login is the only action that opens the dashboard.
       if (!response.token) {
         throw new Error(
-          "Unable to establish a login session."
+          "Login failed. No authentication token received."
         );
       }
 
-      // Preserve existing authentication mechanism
       sessionStorage.setItem(
         "cardiocare-token",
         response.token
@@ -102,45 +117,44 @@ export default function Auth({ onLogin }: AuthProps) {
 
       onLogin();
 
-    } catch (e) {
+    } catch (err) {
       setError(
-        e instanceof Error
-          ? e.message
-          : "Unable to connect. Please try again."
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
       );
     } finally {
       setBusy(false);
     }
   }
 
-  // Switch between login and signup
   function switchMode() {
     if (busy) return;
 
     setSignup((previous) => !previous);
     setError("");
+    setSuccess("");
     setFieldErrors({});
     setPassword("");
   }
 
-  // Dynamic signup password feedback
   const passwordRequirements = [
     {
       label: "At least 8 characters",
-      met: password.length >= 8,
+      met: password.length >= 8
     },
     {
       label: "Contains a letter",
-      met: /[a-zA-Z]/.test(password),
+      met: /[a-zA-Z]/.test(password)
     },
     {
       label: "Contains a number",
-      met: /[0-9]/.test(password),
+      met: /[0-9]/.test(password)
     },
     {
       label: "Contains a special character",
-      met: /[^a-zA-Z0-9\s]/.test(password),
-    },
+      met: /[^a-zA-Z0-9\s]/.test(password)
+    }
   ];
 
   const strength = passwordRequirements.filter(
@@ -166,10 +180,9 @@ export default function Auth({ onLogin }: AuthProps) {
       subtitle={
         signup
           ? "Start your heart health journey with CardioCare AI."
-          :"Log in to access your heart health assessments and track your progress."
+          : "Log in to access your heart health assessments and track your progress."
       }
     >
-      {/* Login and signup navigation */}
       <div
         className="cc-auth-tabs"
         role="group"
@@ -202,15 +215,31 @@ export default function Auth({ onLogin }: AuthProps) {
         </button>
       </div>
 
-      {/* Authentication form */}
+      {success && (
+        <div
+          className="cc-auth-success"
+          role="status"
+          style={{
+            marginBottom: "16px",
+            padding: "12px",
+            borderRadius: "10px",
+            background: "#ecfdf5",
+            color: "#166534",
+            border: "1px solid #bbf7d0",
+            fontSize: "13px"
+          }}
+        >
+          <strong>Registration successful!</strong>
+          <div>{success}</div>
+        </div>
+      )}
+
       <form
         className="cc-auth-form"
         onSubmit={submit}
         noValidate
         aria-busy={busy}
       >
-
-        {/* Name field - signup only */}
         {signup && (
           <AuthFormInput
             label="Full name"
@@ -228,7 +257,6 @@ export default function Auth({ onLogin }: AuthProps) {
           />
         )}
 
-        {/* Email field */}
         <AuthFormInput
           label="Email address"
           name="email"
@@ -238,13 +266,13 @@ export default function Auth({ onLogin }: AuthProps) {
           onChange={(value) => {
             setEmail(value);
             clearFieldError("email");
+            setSuccess("");
           }}
           error={fieldErrors.email}
           autoComplete="email"
           disabled={busy}
         />
 
-        {/* Password field */}
         <AuthFormInput
           key={signup ? "signup-password" : "login-password"}
           label="Password"
@@ -265,20 +293,15 @@ export default function Auth({ onLogin }: AuthProps) {
             signup ? "new-password" : "current-password"
           }
           hint={
-            signup
-              ? "Use at least 8 characters."
-              : undefined
+            signup ? "Use at least 8 characters." : undefined
           }
           disabled={busy}
         />
 
-        {/* Password strength - signup only */}
         {signup && password.length > 0 && (
           <div className="cc-password-strength">
-
             <div className="cc-strength-heading">
               <span>Password strength</span>
-
               <strong
                 className={`cc-strength-level-${strength}`}
               >
@@ -309,15 +332,12 @@ export default function Auth({ onLogin }: AuthProps) {
                   key={requirement.label}
                   className={
                     "cc-password-rule" +
-                    (requirement.met
-                      ? " cc-rule-met"
-                      : "")
+                    (requirement.met ? " cc-rule-met" : "")
                   }
                 >
                   <span aria-hidden="true">
                     {requirement.met ? "✓" : "○"}
                   </span>
-
                   <span>
                     {requirement.label}
                     <span className="cc-sr-only">
@@ -334,27 +354,20 @@ export default function Auth({ onLogin }: AuthProps) {
               Letters, numbers and symbols are recommended
               for a stronger password.
             </p>
-
           </div>
         )}
 
-        {/* Backend error message */}
         {error && (
-          <div
-            className="cc-auth-error"
-            role="alert"
-          >
+          <div className="cc-auth-error" role="alert">
             <strong>
               {signup
                 ? "Unable to create account"
                 : "Unable to log in"}
             </strong>
-
             <div>{error}</div>
           </div>
         )}
 
-        {/* Primary action button */}
         <button
           type="submit"
           className="cc-auth-submit"
@@ -366,7 +379,6 @@ export default function Auth({ onLogin }: AuthProps) {
                 className="cc-auth-spinner"
                 aria-hidden="true"
               />
-
               {signup
                 ? "Creating account..."
                 : "Logging in..."}
@@ -376,7 +388,6 @@ export default function Auth({ onLogin }: AuthProps) {
               <span>
                 {signup ? "Create account" : "Log in"}
               </span>
-
               <svg
                 width="20"
                 height="20"
@@ -395,7 +406,6 @@ export default function Auth({ onLogin }: AuthProps) {
           )}
         </button>
 
-        {/* Login / signup switching */}
         <p className="cc-auth-switch">
           {signup
             ? "Already have an account? "
@@ -410,7 +420,6 @@ export default function Auth({ onLogin }: AuthProps) {
             {signup ? "Log in" : "Create an account"}
           </button>
         </p>
-
       </form>
     </AuthLayout>
   );
