@@ -1,0 +1,2403 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =============================================
+   1. LIGHT MODE VARIABLES
+   ============================================= */
+
+:root {
+    --primary-color: #153B59;
+    --secondary-color: #287D91;
+
+    --success-color: #2E9D78;
+    --danger-color: #D9534F;
+    --warning-color: #E5A83B;
+
+    --text-color: #153B59;
+    --light-text: #64748B;
+
+    --border-color: #D8E5EC;
+    --background-color: #EAF4F8;
+    --card-background: #FFFFFF;
+    --input-background: #FFFFFF;
+
+    --navbar-gradient: linear-gradient(135deg, #153B59, #287D91);
+    --footer-gradient: linear-gradient(135deg, #153B59, #287D91);
+
+    --disclaimer-bg: #EAF4F8;
+    --disclaimer-border: #C8DDE7;
+    --disclaimer-text: #153B59;
+    --disclaimer-strong: #153B59;
+
+    --result-safe-border: #2E9D78;
+    --result-danger-border: #D9534F;
+
+    --icon-background: #DCEFEA;
+    --icon-color: #287D91;
+}
+
+
+/* =============================================
+   2. DARK MODE VARIABLES
+   ============================================= */
+
+[data-theme='dark'] {
+    --primary-color: #75B8CB;
+    --secondary-color: #287D91;
+
+    --success-color: #52C49A;
+    --danger-color: #F07878;
+    --warning-color: #F2C66D;
+
+    --text-color: #E6F0F5;
+    --light-text: #A8BBC8;
+
+    --border-color: #344D60;
+    --background-color: #102536;
+    --card-background: #19364A;
+    --input-background: #102536;
+
+    --navbar-gradient: linear-gradient(135deg, #102536, #19364A);
+    --footer-gradient: linear-gradient(135deg, #102536, #19364A);
+
+    --disclaimer-bg: #243F50;
+    --disclaimer-border: #3A5A6D;
+    --disclaimer-text: #E6F0F5;
+    --disclaimer-strong: #FFFFFF;
+
+    --result-safe-border: #52C49A;
+    --result-danger-border: #F07878;
+
+    --icon-background: #244E59;
+    --icon-color: #75B8CB;
+}
+
+
+/* =============================================
+   3. GLOBAL RESET
+   ============================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Poppins', sans-serif;
+}
+
+h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+
+/* =============================================
+   4. MAIN APPLICATION LAYOUT
+   ============================================= */
+
+.app-layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    flex: 1;
+}
+
+.main-content .container {
+    width: 100%;
+    max-width: 1400px;
+}
+
+.cc-main {
+    flex: 1;
+}
+
+.page-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.page-heading {
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.page-heading p {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+
+/* =============================================
+   5. SIDEBAR NAVIGATION
+   ============================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    flex: 0 0 250px;
+    background: #153B59;
+    color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 1.5rem 1rem;
+
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #527087 transparent;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.5rem;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+.sidebar-brand i {
+    font-size: 2rem;
+    color: #55D6D0;
+    flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.sidebar-brand span {
+    font-size: 0.7rem;
+    color: #C5DCE8;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0.65rem 0.8rem;
+
+    color: #E4EFF5;
+    background: transparent;
+
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+
+    transition: background 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #287D91;
+    color: #FFFFFF;
+}
+
+.sidebar-link:focus-visible {
+    outline: 2px solid #55D6D0;
+    outline-offset: 2px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    margin-top: 0.65rem;
+    padding: 0.65rem 0.5rem 0;
+
+    font-size: 0.75rem;
+    color: #C5DCE8;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #527087;
+    border-radius: 10px;
+}
+
+
+/* =============================================
+   6. ORIGINAL NAVBAR COMPATIBILITY
+   ============================================= */
+
+.navbar {
+    background: var(--navbar-gradient);
+    color: #FFFFFF;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.8rem 1rem;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    gap: 0.4rem;
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.nav-brand i {
+    font-size: 1.4rem;
+    color: #55D6D0;
+    animation: heartbeat 1.3s infinite;
+    flex-shrink: 0;
+}
+
+.nav-brand span {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link-text {
+    display: inline;
+}
+
+
+/* =============================================
+   7. WELCOME SECTION
+   ============================================= */
+
+.welcome-section {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.welcome-section h1 {
+    font-size: 1.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.welcome-subtitle {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+
+/* =============================================
+   8. DASHBOARD WELCOME BANNER
+   ============================================= */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #153B59, #287D91);
+
+    border-radius: 14px;
+    padding: 2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    color: #FFFFFF;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.banner-content {
+    max-width: 600px;
+}
+
+.banner-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: #A7E1E1;
+}
+
+.welcome-banner h2 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin: 0.6rem 0;
+    color: #FFFFFF;
+}
+
+.welcome-banner p {
+    color: #D8EAF1;
+    font-size: 0.9rem;
+    margin-bottom: 1.3rem;
+}
+
+.banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0.75rem 1.2rem;
+
+    background: #FFFFFF;
+    color: #153B59;
+
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.banner-btn:hover {
+    background: #DCEFEA;
+}
+
+.banner-illustration {
+    padding: 1.5rem;
+    flex-shrink: 0;
+}
+
+.banner-illustration i {
+    font-size: 7rem;
+    color: #A7E1E1;
+    opacity: 0.85;
+}
+
+.cc-hero-icon {
+    font-size: 6rem;
+    color: #A7E1E1;
+    padding: 1rem;
+    flex-shrink: 0;
+}
+
+
+/* =============================================
+   9. HEALTH SUMMARY CARDS
+   ============================================= */
+
+.health-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.health-summary-card {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 1.2rem;
+    min-width: 0;
+
+    box-shadow: 0 3px 12px rgba(21, 59, 89, 0.04);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.health-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(21, 59, 89, 0.09);
+}
+
+.summary-icon,
+.panel-icon {
+    width: 42px;
+    height: 42px;
+
+    background: var(--icon-background);
+    color: var(--icon-color);
+
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.summary-icon {
+    margin-bottom: 1rem;
+}
+
+.health-summary-card p {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+.health-summary-card h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.health-summary-card span {
+    font-size: 0.75rem;
+    color: var(--light-text);
+}
+
+
+/* =============================================
+   10. DASHBOARD SECTION HEADINGS
+   ============================================= */
+
+.dashboard-section-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem;
+    color: var(--text-color);
+}
+
+
+/* =============================================
+   11. QUICK ACTION CARDS
+   ============================================= */
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quick-action-card,
+.cc-action {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 1.25rem;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 3px 12px rgba(21, 59, 89, 0.04);
+}
+
+.cc-action {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.quick-action-card:hover,
+.cc-action:hover {
+    border-color: var(--secondary-color);
+}
+
+.cc-action:hover {
+    transform: translateY(-2px);
+}
+
+.quick-action-card h3,
+.cc-action h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.quick-action-card p,
+.cc-action p {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    margin-bottom: 1.25rem;
+}
+
+.quick-action-card a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--background-color);
+    color: var(--text-color);
+
+    text-decoration: none;
+    padding: 0.7rem 0.85rem;
+
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    margin-top: auto;
+}
+
+.quick-action-card a:hover {
+    background: #287D91;
+    color: #FFFFFF;
+}
+
+.cc-action span {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: 0.6rem;
+}
+
+
+/* =============================================
+   12. GENERAL HEALTH PANELS
+   ============================================= */
+
+.health-panel {
+    background: var(--card-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 1.4rem;
+    min-width: 0;
+
+    box-shadow: 0 3px 12px rgba(21, 59, 89, 0.04);
+}
+
+.health-panel h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.8rem;
+}
+
+.health-panel p {
+    font-size: 0.9rem;
+    margin: 0.65rem 0;
+}
+
+.health-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 1rem;
+    margin-bottom: 1.3rem;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.health-panel-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+    text-align: left;
+}
+
+.health-panel-header p {
+    font-size: 0.8rem;
+    color: var(--light-text);
+    margin: 3px 0 0;
+}
+
+.health-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+}
+
+.cc-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.cc-muted {
+    color: var(--light-text);
+    font-size: 0.85rem;
+    margin: 0.8rem 0;
+}
+
+
+/* =============================================
+   13. RECENT ASSESSMENTS AND HEALTH TIPS
+   ============================================= */
+
+.dashboard-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-bottom-grid h3 {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.empty-state > i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.empty-state h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+}
+
+.empty-state p {
+    color: var(--light-text);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state a,
+.health-tips a {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.health-tips p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.health-tips p i {
+    color: var(--success-color);
+    flex-shrink: 0;
+}
+
+
+/* =============================================
+   14. MEDICAL DISCLAIMER
+   ============================================= */
+
+.disclaimer {
+    background: var(--disclaimer-bg);
+
+    border: 1px solid var(--disclaimer-border);
+    color: var(--disclaimer-text);
+
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    margin: 1rem auto;
+
+    font-size: 0.85rem;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+
+    text-align: left;
+    max-width: 100%;
+}
+
+.disclaimer i {
+    font-size: 1.2rem;
+    color: var(--warning-color);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.disclaimer strong {
+    color: var(--disclaimer-strong);
+}
+
+
+/* =============================================
+   15. FORM INPUTS
+   ============================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.cc-fields {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    margin-bottom: 0.35rem;
+
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+label i {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 0.75rem 0.85rem;
+
+    border: 1px solid var(--border-color);
+    background-color: var(--input-background);
+    color: var(--text-color);
+
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+
+    background-position: right 0.6rem center;
+    background-repeat: no-repeat;
+    background-size: 1.2em 1.2em;
+
+    padding-right: 2.2rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--light-text);
+    opacity: 0.8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(40, 125, 145, 0.15);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+    width: auto;
+    accent-color: var(--secondary-color);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.health-panel .form-actions {
+    margin-bottom: 0;
+}
+
+.health-workspace .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* =============================================
+   16. BUTTONS
+   ============================================= */
+
+.submit-btn {
+    background: #287D91;
+    color: #FFFFFF;
+
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    width: 100%;
+    max-width: 360px;
+
+    transition: background 0.2s, transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: #226D7E;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 125, 145, 0.2);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.cc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #287D91;
+    color: #FFFFFF;
+
+    padding: 0.65rem 1rem;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: background 0.2s;
+}
+
+.cc-button:hover:not(:disabled) {
+    background: #226D7E;
+}
+
+.cc-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   17. PREDICTION RESULT CARDS
+   ============================================= */
+
+.result-card {
+    background-color: var(--card-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 1.4rem;
+    margin: 1.2rem auto;
+
+    width: 100%;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    text-align: left;
+}
+
+.result-card.safe {
+    border-left: 5px solid var(--result-safe-border);
+}
+
+.result-card.danger {
+    border-left: 5px solid var(--result-danger-border);
+}
+
+.result-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.result-card.safe .result-icon {
+    color: var(--result-safe-border);
+}
+
+.result-card.danger .result-icon {
+    color: var(--result-danger-border);
+}
+
+.result-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.result-content h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.result-timestamp {
+    color: var(--light-text);
+    font-size: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.cc-result {
+    margin: 1rem 0;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.download-btn,
+.dashboard-btn {
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    color: #FFFFFF;
+    font-family: inherit;
+
+    transition: filter 0.2s;
+}
+
+.download-btn {
+    background-color: #287D91;
+}
+
+.dashboard-btn {
+    background-color: #153B59;
+}
+
+.download-btn:hover,
+.dashboard-btn:hover {
+    filter: brightness(0.9);
+}
+
+
+/* =============================================
+   18. BMI CALCULATOR PAGE
+   ============================================= */
+
+.bmi-calculator {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    padding: 1.5rem;
+    margin: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.bmi-calculator h2 {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bmi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.bmi-result {
+    background: var(--background-color);
+
+    border-radius: 10px;
+    padding: 1.25rem;
+
+    border: 1px solid var(--border-color);
+}
+
+.bmi-value,
+.bmi-category {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+}
+
+.bmi-value + .bmi-category {
+    border-top: 1px solid var(--border-color);
+}
+
+.bmi-value span:last-child,
+.bmi-category span:last-child {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.cc-bmi {
+    text-align: center;
+}
+
+.cc-bmi-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+
+    color: var(--primary-color);
+
+    line-height: 1.3;
+    margin: 0.8rem 0;
+}
+
+.cc-scale {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    margin: 1.3rem 0;
+}
+
+.cc-scale span {
+    border-top: 8px solid #75B8CB;
+    font-size: 0.7rem;
+    padding-top: 0.4rem;
+    overflow-wrap: anywhere;
+}
+
+.cc-scale span:nth-child(2) {
+    border-color: #2E9D78;
+}
+
+.cc-scale span:nth-child(3) {
+    border-color: #E5A83B;
+}
+
+.cc-scale span:nth-child(4) {
+    border-color: #D9534F;
+}
+
+.health-workspace .bmi-form-grid {
+    grid-template-columns: 1fr;
+}
+
+
+/* =============================================
+   19. HEALTH REPORTS AND HISTORY TABLES
+   ============================================= */
+
+.cc-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    width: 100%;
+}
+
+.cc-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.cc-table th,
+.cc-table td {
+    padding: 0.9rem 0.65rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.cc-table th {
+    background: var(--background-color);
+    color: var(--light-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cc-table td {
+    color: var(--text-color);
+}
+
+.cc-table tbody tr:hover {
+    background: var(--background-color);
+}
+
+.cc-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =============================================
+   20. HEALTH INSIGHTS AND CHARTS
+   ============================================= */
+
+.dashboard {
+    background: var(--card-background);
+
+    border-radius: 12px;
+    padding: 1.25rem;
+
+    margin-top: 1.5rem;
+
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dashboard-header {
+    text-align: center;
+
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h2 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dashboard-subtitle {
+    color: var(--light-text);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+}
+
+.dashboard-section {
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-size: 1.05rem;
+
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.primary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-card {
+    background: var(--background-color);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 10px;
+
+    padding: 1rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.secondary-card {
+    border-left-color: var(--success-color);
+}
+
+.card-header {
+    margin-bottom: 0.8rem;
+    text-align: center;
+}
+
+.card-header h4 {
+    color: var(--primary-color);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+}
+
+.card-subtitle {
+    font-size: 0.8rem;
+    color: var(--light-text);
+}
+
+.dashboard-card canvas {
+    max-width: 100%;
+}
+
+
+/* =============================================
+   21. SETTINGS AND ERROR MESSAGES
+   ============================================= */
+
+.cc-settings {
+    margin: 1rem 0;
+}
+
+.cc-settings h2 {
+    margin-bottom: 1rem;
+}
+
+.cc-settings p {
+    color: var(--light-text);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.cc-error {
+    color: var(--danger-color);
+    font-size: 0.85rem;
+    margin: 0.75rem 0;
+}
+
+
+/* =============================================
+   22. FOOTER
+   ============================================= */
+
+.site-footer {
+    background: var(--footer-gradient);
+    color: #FFFFFF;
+
+    margin-top: 2.5rem;
+    width: 100%;
+    overflow: hidden;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 2rem;
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.footer-col {
+    width: 100%;
+    min-width: 0;
+}
+
+.footer-col h3 {
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.footer-col p {
+    color: #CBD5E1;
+    line-height: 1.6;
+    font-size: 0.88rem;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-bottom: 0.5rem;
+
+    color: #CBD5E1;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+}
+
+.footer-col a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.footer-col i {
+    color: #75B8CB;
+}
+
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.18);
+
+    text-align: center;
+    padding: 1rem;
+
+    color: #CBD5E1;
+    font-size: 0.82rem;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    width: 100%;
+}
+
+.cc-footer {
+    padding: 1rem;
+    text-align: center;
+    color: var(--light-text);
+    font-size: 0.8rem;
+}
+
+
+/* =============================================
+   23. ANIMATIONS
+   ============================================= */
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    10% {
+        transform: scale(1.18);
+    }
+
+    20% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.12);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =============================================
+   24. LARGE TABLET RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 1200px) {
+
+    .health-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .health-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid,
+    .cc-main .health-panel .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .banner-illustration i,
+    .cc-hero-icon {
+        font-size: 4rem;
+    }
+
+    .primary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =============================================
+   25. TABLET AND MOBILE SIDEBAR
+   ============================================= */
+
+@media (max-width: 768px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        flex: none;
+
+        height: auto;
+        min-height: 0;
+
+        padding: 1rem;
+
+        overflow-y: visible;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 1rem;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .sidebar-link {
+        width: 100%;
+        padding: 0.7rem;
+        font-size: 0.85rem;
+    }
+
+    .sidebar-bottom {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .container {
+        padding: 1.25rem 1rem;
+    }
+
+    .cc-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .banner-illustration,
+    .cc-hero-icon {
+        display: none;
+    }
+
+    .welcome-banner {
+        padding: 1.5rem;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.4rem;
+    }
+
+}
+
+
+/* =============================================
+   26. SMALL MOBILE RESPONSIVENESS
+   ============================================= */
+
+@media (max-width: 600px) {
+
+    .page-heading h1,
+    .welcome-section h1 {
+        font-size: 1.6rem;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .health-panel,
+    .cc-action,
+    .quick-action-card {
+        padding: 1rem;
+    }
+
+    .welcome-banner {
+        padding: 1.25rem;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.3rem;
+    }
+
+    .health-panel-header h2 {
+        font-size: 1rem;
+    }
+
+    .result-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .download-btn,
+    .dashboard-btn {
+        width: 100%;
+    }
+
+    .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nav-link-text {
+        display: none;
+    }
+
+}
+
+
+/* =============================================
+   27. EXTRA SMALL MOBILE
+   ============================================= */
+
+@media (max-width: 480px) {
+
+    .health-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .health-summary-card {
+        padding: 0.9rem;
+    }
+
+    .health-summary-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .health-summary-card p {
+        font-size: 0.75rem;
+    }
+
+    .form-grid,
+    .health-workspace .form-grid,
+    .cc-main .health-panel .form-grid,
+    .bmi-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cc-bmi-number {
+        font-size: 2.75rem;
+    }
+
+    .cc-table {
+        font-size: 0.8rem;
+    }
+
+    .cc-table th,
+    .cc-table td {
+        padding: 0.7rem 0.5rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .health-summary-grid,
+    .sidebar-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* =============================================
+   28. ACCESSIBILITY
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-in,
+    .nav-brand i {
+        animation: none;
+    }
+
+    .health-summary-card,
+    .submit-btn,
+    .cc-action,
+    .sidebar-link {
+        transition: none;
+    }
+
+    .health-summary-card:hover,
+    .submit-btn:hover,
+    .cc-action:hover {
+        transform: none;
+    }
+
+}
+
+/* =============================================
+   DASHBOARD UI REFINEMENTS
+   ============================================= */
+
+.container {
+    padding: 1.5rem;
+}
+
+.page-heading {
+    margin-bottom: 1.15rem;
+}
+
+.page-heading h1 {
+    font-size: 1.85rem;
+    margin-bottom: 0.2rem;
+}
+
+/* Compact welcome banner */
+
+.welcome-banner {
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: 12px;
+}
+
+.welcome-banner h2 {
+    font-size: 1.55rem;
+    margin: 0.4rem 0;
+}
+
+.welcome-banner p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.banner-btn {
+    padding: 0.65rem 1rem;
+}
+
+.cc-hero-icon {
+    font-size: 5.5rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Compact health summary cards */
+
+.health-summary-grid {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.health-summary-card {
+    padding: 1rem;
+    min-height: 145px;
+}
+
+.summary-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.health-summary-card p {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.health-summary-card h2 {
+    font-size: 1.6rem;
+}
+
+.health-summary-card span {
+    font-size: 0.75rem;
+}
+
+/* Section headings */
+
+.dashboard-section-heading {
+    margin: 1.2rem 0 0.8rem;
+    font-size: 1.15rem;
+}
+
+/* Quick action cards */
+
+.cc-action {
+    padding: 1rem;
+}
+
+.cc-action h3 {
+    font-size: 0.95rem;
+}
+
+.cc-action p {
+    font-size: 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.cc-action span {
+    font-size: 0.8rem;
+    padding-top: 0.5rem;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .welcome-banner {
+        padding: 1.25rem;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.3rem;
+    }
+
+    .cc-hero-icon {
+        display: none;
+    }
+
+    .health-summary-card {
+        min-height: 130px;
+    }
+}
+
+
+/* =============================================
+   CARDIOCARE AI - FINAL DASHBOARD REFINEMENTS
+   ============================================= */
+
+/* Dashboard panel headings */
+
+.dashboard-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-panel-heading h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.dashboard-panel-heading h3 i {
+    color: var(--icon-color);
+    margin-right: 4px;
+}
+
+.dashboard-panel-heading .cc-muted {
+    margin: 0;
+}
+
+/* View all links */
+
+.view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--primary-color);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.view-all-link:hover {
+    text-decoration: underline;
+}
+
+/* Welcome banner */
+
+.welcome-banner {
+    padding: 1.5rem 1.75rem;
+    border-radius: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.banner-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.welcome-banner h2 {
+    font-size: 1.55rem;
+    margin: 0.4rem 0;
+}
+
+.welcome-banner p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.banner-btn {
+    padding: 0.65rem 1rem;
+}
+
+/* Decorative ECG illustration */
+
+.ecg-illustration {
+    width: 30%;
+    max-width: 300px;
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.ecg-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ecg-line {
+    filter: drop-shadow(0 0 5px #55D6D0);
+}
+
+/* Dashboard bottom layout */
+
+.dashboard-bottom-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr)
+        minmax(0, 1fr);
+
+    gap: 1rem;
+    align-items: stretch;
+
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-bottom-grid .health-panel {
+    min-width: 0;
+}
+
+/* Empty states */
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+
+    background: var(--icon-background);
+    color: var(--icon-color);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.5rem;
+
+    margin: 0 auto 1rem;
+}
+
+.empty-state h4 {
+    color: var(--text-color);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.empty-state p {
+    font-size: 0.8rem;
+    color: var(--light-text);
+    margin-bottom: 1rem;
+}
+
+.empty-state a {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.empty-state a:hover {
+    text-decoration: underline;
+}
+
+/* Heart health tips */
+
+.health-tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-bottom: 1rem;
+}
+
+.health-tip-item > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: var(--icon-background);
+    color: var(--icon-color);
+
+    font-size: 0.9rem;
+}
+
+.health-tip-item h4 {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    margin-bottom: 3px;
+}
+
+.health-tip-item p {
+    display: block;
+
+    font-size: 0.75rem;
+    color: var(--light-text);
+
+    line-height: 1.5;
+    margin: 0;
+}
+
+.health-tips .view-all-link {
+    margin-top: 0.5rem;
+    text-decoration: none;
+}
+
+.health-tips .view-all-link:hover {
+    text-decoration: underline;
+}
+
+/* Compact summary cards */
+
+.health-summary-card {
+    padding: 1rem;
+    min-height: 145px;
+}
+
+.summary-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.health-summary-card p {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.health-summary-card h2 {
+    font-size: 1.6rem;
+}
+
+.health-summary-card span {
+    font-size: 0.75rem;
+}
+
+/* Quick action cards */
+
+.cc-action {
+    padding: 1rem;
+}
+
+.cc-action h3 {
+    font-size: 0.95rem;
+}
+
+.cc-action p {
+    font-size: 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+.cc-action span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 0.8rem;
+
+    padding-top: 0.5rem;
+    margin-top: auto;
+}
+
+/* Latest clinical measurements */
+
+.dashboard-section-heading {
+    margin: 1.2rem 0 0.8rem;
+    font-size: 1.15rem;
+}
+
+/* Settings panels */
+
+.cc-settings {
+    margin-bottom: 1.25rem;
+}
+
+.cc-settings .health-panel-header h2 {
+    margin: 0;
+}
+
+.cc-settings .health-panel-header p {
+    margin: 3px 0 0;
+}
+
+/* Destructive action button */
+
+.cc-danger-button {
+    background: #D9534F;
+    color: #FFFFFF;
+}
+
+.cc-danger-button:hover:not(:disabled) {
+    background: #B83F3C;
+}
+
+.cc-danger-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Table improvements */
+
+.cc-table td:last-child {
+    white-space: nowrap;
+}
+
+.cc-table .cc-button {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1100px) {
+
+    .dashboard-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .ecg-illustration {
+        width: 25%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .ecg-illustration {
+        display: none;
+    }
+
+    .welcome-banner {
+        padding: 1.25rem;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.3rem;
+    }
+
+    .dashboard-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .health-summary-card {
+        min-height: 130px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .health-summary-card {
+        padding: 0.8rem;
+    }
+
+    .health-summary-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .dashboard-panel-heading h3 {
+        font-size: 0.95rem;
+    }
+
+    .view-all-link {
+        font-size: 0.75rem;
+    }
+
+    .health-tip-item {
+        gap: 9px;
+    }
+
+}
+
+/* =============================================
+   END OF CARDIOCARE AI STYLESHEET
+   ============================================= */

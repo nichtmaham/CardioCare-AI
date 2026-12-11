@@ -1,0 +1,130 @@
+
+/* Logout button styling */
+
+.sidebar .cc-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 50px;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  box-sizing: border-box;
+
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cc-logout-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+
+  background: #fecaca;
+  color: #991b1b;
+
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.cc-logout-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.cc-logout-arrow {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Hover feedback */
+
+.sidebar .cc-logout-button:hover:not(:disabled) {
+  background: #fecaca;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Pressed state */
+
+.sidebar .cc-logout-button:active:not(:disabled) {
+  transform: translateY(0);
+  background: #fca5a5;
+}
+
+/* Keyboard accessibility */
+
+.sidebar .cc-logout-button:focus-visible {
+  outline: 3px solid #55d6d0;
+  outline-offset: 3px;
+}
+
+/* Loading state */
+
+.sidebar .cc-logout-button:disabled {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+/* Separate account section */
+
+.cc-account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  flex-shrink: 0;
+  padding-top: 14px;
+  margin-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cc-account-label {
+  color: #c5dce8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 0 10px 4px;
+}
+
+/* Keep all sidebar controls accessible */
+
+.app-layout .sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .cc-logout-button {
+    transition: none;
+  }
+
+  .sidebar .cc-logout-button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,27 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Deployment
+.vercel/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

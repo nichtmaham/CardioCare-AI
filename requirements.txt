@@ -1,0 +1,10 @@
+flask
+flask-cors
+numpy
+pandas
+scikit-learn==1.6.1
+reportlab
+gunicorn
+
+pymongo>=4.8,<5
+python-dotenv>=1,<2
