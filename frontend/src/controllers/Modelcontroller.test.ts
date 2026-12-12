@@ -38,14 +38,17 @@ describe('ModelController Tests', () => {
 
     await controller.predict(patient);
 
+    expect(axios.post).toHaveBeenCalledTimes(1);
+
     expect(axios.post).toHaveBeenCalledWith(
       expect.stringContaining('/api/predict'),
       patient.getData(),
-      {
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      }
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          'Content-Type': 'application/json',
+          Authorization: expect.stringMatching(/^Bearer /)
+        })
+      })
     );
   });
 
@@ -71,7 +74,8 @@ describe('ModelController Tests', () => {
       new Error('API request failed')
     );
 
-    await expect(controller.predict(patient))
-      .rejects.toThrow('API request failed');
+    await expect(
+      controller.predict(patient)
+    ).rejects.toThrow('API request failed');
   });
 });
