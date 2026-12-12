@@ -1,61 +1,90 @@
-"""Account, session, and history HTTP endpoints."""
-from datetime import datetime, timezone
-from flask import Blueprint, request, jsonify, g
-from werkzeug.security import generate_password_hash, check_password_hash
-from pymongo import DESCENDING
-from pymongo.errors import DuplicateKeyError, PyMongoError
-from bson import ObjectId
-from backend.database import db
-from backend.services.sessions import token_hash, issue
-from backend.services.authentication import required
 
-bp = Blueprint('accounts', __name__)
+"""Account and session HTTP endpoints."""
+
+from flask import Blueprint, request, jsonify, g
+from pymongo.errors import PyMongoError
+
+from backend.database import db
+from backend.routes.history import history_bp
+from backend.services.authentication import required
+from backend.services.sessions import token_hash
+from backend.services.account_service import (
+    register_account,
+    authenticate_account,
+    AccountValidationError,
+    AccountAlreadyExistsError,
+    InvalidCredentialsError,
+)
+
+
+bp = Blueprint("accounts", __name__)
+
+# Register history routes under the existing accounts blueprint.
+# This preserves registration through app.register_blueprint(bp).
+bp.register_blueprint(history_bp)
+
 
 @bp.app_errorhandler(PyMongoError)
 @bp.app_errorhandler(RuntimeError)
 def unavailable(exc):
-    return jsonify(error='Database unavailable. Check backend configuration and connectivity.'), 503
+    """Return a controlled error when database access fails."""
 
-@bp.post('/api/signup')
+    return jsonify(
+        error=(
+            "Database unavailable. "
+            "Check backend configuration and connectivity."
+        )
+    ), 503
+
+
+@bp.post("/api/signup")
 def signup():
-    d = request.get_json(silent=True) or {}
-    email = str(d.get('email','')).strip().lower(); name = str(d.get('name','')).strip(); pw = str(d.get('password',''))
-    if not name or len(name)>100 or '@' not in email or len(email)>254 or not 8<=len(pw)<=128:
-        return jsonify(error='Enter a name, valid email and password of 8–128 characters'),400
-    c = db()
+    """Register a new account."""
+
     try:
-        uid = c.users.insert_one({'email':email,'name':name,'password_hash':generate_password_hash(pw),'created_at':datetime.now(timezone.utc)}).inserted_id
-    except DuplicateKeyError:
-        return jsonify(error='Account already exists'),409
-    return jsonify(token=issue(c,uid)),201
+        result = register_account(
+            request.get_json(silent=True)
+        )
 
-@bp.post('/api/login')
+        return jsonify(result), 201
+
+    except AccountValidationError as exc:
+        return jsonify(error=str(exc)), 400
+
+    except AccountAlreadyExistsError as exc:
+        return jsonify(error=str(exc)), 409
+
+
+@bp.post("/api/login")
 def login():
-    d = request.get_json(silent=True) or {}
-    c = db()
-    user = c.users.find_one({'email':str(d.get('email','')).strip().lower()})
-    if not user or not check_password_hash(user['password_hash'],str(d.get('password',''))):
-        return jsonify(error='Invalid email or password'),401
-    return jsonify(token=issue(c,user['_id']))
+    """Authenticate a registered user."""
 
-@bp.post('/api/logout')
+    try:
+        result = authenticate_account(
+            request.get_json(silent=True)
+        )
+
+        return jsonify(result), 200
+
+    except InvalidCredentialsError as exc:
+        return jsonify(error=str(exc)), 401
+
+
+@bp.post("/api/logout")
 @required
 def logout():
-    db().sessions.delete_one({'token_hash':token_hash()})
-    return jsonify(ok=True)
+    """Invalidate the active user session."""
 
-@bp.get('/api/me')
-@required
-def me(): return jsonify(g.user)
+    db().sessions.delete_one({
+        "token_hash": token_hash()
+    })
 
-@bp.get('/api/history')
-@required
-def history():
-    rows = db().assessments.find({'user_id':ObjectId(g.user['id'])}).sort([('created_at',DESCENDING),('_id',DESCENDING)])
-    return jsonify([{'id':str(r['_id']),'date':r['created_at'].isoformat(),'input':r['input'],'result':r['result']} for r in rows])
+    return jsonify(ok=True), 200
 
-@bp.delete('/api/history')
+
+@bp.get("/api/me")
 @required
-def clear():
-    db().assessments.delete_many({'user_id':ObjectId(g.user['id'])})
-    return jsonify(ok=True)
+def me():
+    """Return the currently authenticated user."""
+
+    return jsonify(g.user), 200
