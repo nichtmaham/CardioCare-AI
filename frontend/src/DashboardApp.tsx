@@ -21,7 +21,6 @@ import {
   Legend,
   ArcElement
 } from 'chart.js';
-import LogoutButton from './components/LogoutButton';
 import PredictionForm from './components/PredictionForm';
 import ResultView from './components/ResultView';
 import {api} from './controllers/Account';
@@ -48,34 +47,6 @@ ChartJS.register(
   ArcElement
 );
 
-// =============================================
-// TYPES
-// =============================================
-
-type Page =
-  | 'dashboard'
-  | 'bmi'
-  | 'prediction'
-  | 'reports'
-  | 'history'
-  | 'insights'
-  | 'guidelines'
-  | 'settings';
-
-const initialFormData = {
-  Age: 50,
-  Sex: 1,
-  ChestPainType: 0,
-  RestingBP: 120,
-  Cholesterol: 200,
-  FastingBS: 0,
-  RestingECG: 0,
-  MaxHR: 150,
-  ExerciseAngina: 0,
-  Oldpeak: 0.0,
-  ST_Slope: 1
-};
-
 type Assessment = {
   id: string;
   date: string;
@@ -83,194 +54,12 @@ type Assessment = {
   result: PredictionResult;
 };
 
-type Theme = 'light' | 'dark';
-
-const navigationItems: {
-  id: Page;
-  label: string;
-  icon: string;
-}[] = [
-  {
-    id: 'dashboard',
-    label: 'Dashboard',
-    icon: 'fa-home'
-  },
-  {
-    id: 'bmi',
-    label: 'BMI Calculator',
-    icon: 'fa-calculator'
-  },
-  {
-    id: 'prediction',
-    label: 'Heart Prediction',
-    icon: 'fa-heartbeat'
-  },
-  {
-    id: 'reports',
-    label: 'My Health Reports',
-    icon: 'fa-file-medical'
-  },
-  {
-    id: 'history',
-    label: 'Prediction History',
-    icon: 'fa-history'
-  },
-  {
-    id: 'insights',
-    label: 'Health Insights',
-    icon: 'fa-chart-line'
-  },
-  {
-    id: 'guidelines',
-    label: 'Health Guidelines',
-    icon: 'fa-book-medical'
-  },
-  {
-    id: 'settings',
-    label: 'Settings',
-    icon: 'fa-cog'
-  }
-];
-
-function getCurrentPage(): Page {
-  const hash = window.location.hash.slice(1);
-
-  return navigationItems.some(
-    item => item.id === hash
-  )
-    ? (hash as Page)
-    : 'dashboard';
-}
-
-function getInitialTheme(): Theme {
-  try {
-    return localStorage.getItem('cardiocare-theme') === 'dark'
-      ? 'dark'
-      : 'light';
-  } catch {
-    return 'light';
-  }
-}
-
-// =============================================
-// HEALTH GUIDELINES
-// =============================================
-
-const guidelines = [
-  {
-    id: 1,
-    category: 'Nutrition',
-    icon: 'fa-apple-alt',
-    title: 'Heart-Healthy Nutrition',
-    description:
-      'Support cardiovascular health through balanced nutrition.',
-    details: [
-      'Include vegetables, fruits and whole grains in your meals.',
-      'Choose suitable sources of protein and unsaturated fats.',
-      'Discuss sodium and dietary requirements with your clinician.',
-      'Follow individualized dietary advice when you have a medical condition.'
-    ]
-  },
-  {
-    id: 2,
-    category: 'Lifestyle',
-    icon: 'fa-walking',
-    title: 'Physical Activity',
-    description:
-      'Maintain a suitable and consistent physical activity routine.',
-    details: [
-      'Discuss an appropriate activity level with your healthcare professional.',
-      'Increase physical activity gradually when appropriate.',
-      'Avoid exercising through unexplained chest pain or severe breathlessness.',
-      'Choose activities suitable for your health and mobility.'
-    ]
-  },
-  {
-    id: 3,
-    category: 'Prevention',
-    icon: 'fa-stethoscope',
-    title: 'Regular Health Checkups',
-    description:
-      'Monitor cardiovascular risk factors through professional care.',
-    details: [
-      'Discuss blood pressure and cholesterol screening with your doctor.',
-      'Keep a record of relevant clinical measurements.',
-      'Attend recommended follow-up appointments.',
-      'Do not change prescribed treatment based on an AI prediction.'
-    ]
-  },
-  {
-    id: 4,
-    category: 'Lifestyle',
-    icon: 'fa-moon',
-    title: 'Sleep and Wellbeing',
-    description:
-      'Maintain healthy sleep habits and support emotional wellbeing.',
-    details: [
-      'Follow a consistent sleep schedule.',
-      'Create a comfortable sleeping environment.',
-      'Seek professional help for persistent sleep difficulties.',
-      'Discuss ongoing stress or anxiety with a qualified professional.'
-    ]
-  },
-  {
-    id: 5,
-    category: 'Prevention',
-    icon: 'fa-smoking-ban',
-    title: 'Tobacco Awareness',
-    description:
-      'Understand the cardiovascular risks associated with tobacco.',
-    details: [
-      'Avoid tobacco use and secondhand smoke.',
-      'Seek professional support for smoking cessation.',
-      'Discuss available cessation options with your healthcare provider.'
-    ]
-  },
-  {
-    id: 6,
-    category: 'Awareness',
-    icon: 'fa-heartbeat',
-    title: 'Understanding Heart Health',
-    description:
-      'Learn about important cardiovascular health indicators.',
-    details: [
-      'Blood pressure measures the force of blood against artery walls.',
-      'Cholesterol is one of several cardiovascular risk factors.',
-      'Heart rate varies with activity, medication and health conditions.',
-      'Clinical measurements should be interpreted in their medical context.'
-    ]
-  },
-  {
-    id: 7,
-    category: 'Awareness',
-    icon: 'fa-weight',
-    title: 'Understanding BMI',
-    description:
-      'Learn how body mass index is used as a screening measure.',
-    details: [
-      'BMI is calculated from height and weight.',
-      'BMI does not directly measure body fat or cardiovascular health.',
-      'Adult BMI categories are not intended for children or pregnancy.',
-      'Discuss your individual health assessment with a clinician.'
-    ]
-  },
-  {
-    id: 8,
-    category: 'Awareness',
-    icon: 'fa-exclamation-triangle',
-    title: 'Emergency Warning Signs',
-    description:
-      'Recognize symptoms that may require urgent medical attention.',
-    details: [
-      'Sudden or severe chest pain requires urgent attention.',
-      'Difficulty breathing can be a medical emergency.',
-      'Do not wait for an AI prediction when experiencing emergency symptoms.',
-      'Contact local emergency services when urgent medical care is needed.'
-    ]
-  }
-];
-
 import TrendChart from './components/TrendChart';
+import { initialFormData, getCurrentPage, getInitialTheme, guidelines, healthTips } from './dashboard/config';
+import type { Page, Theme } from './dashboard/config';
+import DashboardSidebar from './components/dashboard/DashboardSidebar';
+import MobileDashboardHeader from './components/dashboard/MobileDashboardHeader';
+import {heading,disclaimer,summary} from './components/dashboard/dashboardUi';
 import './styles/dashboard.css';
 
 export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
@@ -630,53 +419,6 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
   // UI HELPERS
   // =============================================
 
-  const heading = (
-    title: string,
-    subtitle: string
-  ) => (
-    <header className="page-heading">
-      <h1>{title}</h1>
-      <p>{subtitle}</p>
-    </header>
-  );
-
-  const disclaimer = (
-    <div className="disclaimer">
-      <i
-        className="fas fa-shield-alt"
-        aria-hidden="true"
-      />
-
-      <p>
-        CardioCare AI is an educational risk screening
-        tool, not a diagnosis or substitute for
-        professional medical care. Seek emergency
-        care for severe or sudden chest pain,
-        difficulty breathing or other urgent symptoms.
-      </p>
-    </div>
-  );
-
-  const summary = (
-    label: string,
-    value: string | number,
-    detail: string,
-    icon: string
-  ) => (
-    <div className="health-summary-card">
-      <div className="summary-icon">
-        <i
-          className={`fas ${icon}`}
-          aria-hidden="true"
-        />
-      </div>
-
-      <p>{label}</p>
-      <h2>{value}</h2>
-      <span>{detail}</span>
-    </div>
-  );
-
   const action = (
     title: string,
     detail: string,
@@ -814,33 +556,6 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
       new Date(record.date).toLocaleDateString()
     );
 
-  const healthTips = [
-    {
-      title: 'Balanced Nutrition',
-      icon: 'fa-apple-alt',
-      description:
-        'Choose a varied and nutritious diet.'
-    },
-    {
-      title: 'Stay Active',
-      icon: 'fa-walking',
-      description:
-        'Follow a suitable activity routine.'
-    },
-    {
-      title: 'Quality Sleep',
-      icon: 'fa-moon',
-      description:
-        'Maintain a consistent sleep schedule.'
-    },
-    {
-      title: 'Regular Checkups',
-      icon: 'fa-stethoscope',
-      description:
-        'Discuss heart health with your doctor.'
-    }
-  ];
-
   // =============================================
   // APPLICATION RENDERING
   // =============================================
@@ -852,122 +567,18 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
 
       {/* MOBILE HEADER */}
 
-      <div className="cc-mobile-header">
-        <div>
-          <i className="fas fa-heartbeat" />
-          {' '}CardioCare AI
-        </div>
-
-        <button
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileMenu}
-          onClick={() =>
-            setMobileMenu(prev => !prev)
-          }
-        >
-          <i
-            className={`fas ${
-              mobileMenu
-                ? 'fa-times'
-                : 'fa-bars'
-            }`}
-          />
-        </button>
-      </div>
+      <MobileDashboardHeader isOpen={mobileMenu} onToggle={() => setMobileMenu(prev => !prev)} />
 
       {/* SIDEBAR */}
 
-      <aside
-        className={`sidebar ${
-          mobileMenu ? 'cc-menu-open' : ''
-        }`}
-      >
-        <div className="sidebar-brand">
-          <i className="fas fa-heartbeat" />
-
-          <div>
-            <h2>CardioCare AI</h2>
-            <span>Heart Health Platform</span>
-          </div>
-        </div>
-
-        <div className="cc-nav-label">
-          WORKSPACE
-        </div>
-
-        <nav
-          className="sidebar-nav"
-          aria-label="Main navigation"
-        >
-          {navigationItems.map(item => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`sidebar-link ${
-                activePage === item.id
-                  ? 'active'
-                  : ''
-              }`}
-              aria-current={
-                activePage === item.id
-                  ? 'page'
-                  : undefined
-              }
-              onClick={() => setMobileMenu(false)}
-            >
-              <i className={`fas ${item.icon}`} />
-              <span>{item.label}</span>
-            </a>
-          ))}
-        </nav>
-
-      
-<div className="sidebar-bottom">
-
-  <div className="cc-account-actions">
-
-    <div className="cc-account-label">
-      ACCOUNT
-    </div>
-
-    <button
-      className="sidebar-link"
-      onClick={toggleTheme}
-      type="button"
-    >
-      <i
-        className={`fas fa-${
-          theme === 'light'
-            ? 'moon'
-            : 'sun'
-        }`}
+      <DashboardSidebar
+        isOpen={mobileMenu}
+        activePage={activePage}
+        theme={theme}
+        onClose={() => setMobileMenu(false)}
+        onToggleTheme={toggleTheme}
+        onLogout={onLogout}
       />
-
-      <span>
-        {theme === 'light'
-          ? 'Dark Mode'
-          : 'Light Mode'}
-      </span>
-    </button>
-
-    <LogoutButton
-      onLogout={onLogout}
-    />
-
-  </div>
-
-  <div className="sidebar-footer">
-    <i className="fas fa-shield-alt" />
-
-    <span>
-      Your health information matters
-    </span>
-  </div>
-
-</div>
-
-      </aside>
 
       {/* MAIN CONTENT */}
 
