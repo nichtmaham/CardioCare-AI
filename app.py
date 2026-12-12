@@ -230,13 +230,17 @@ def predict():
 
         score = round(float(model.predict_proba(input_data)[0][list(model.classes_).index(1)]) * 100, 1)
         band = 'Low' if score < 25 else 'Moderate' if score < 50 else 'Elevated' if score < 75 else 'High'
-        diet = ['Choose vegetables, fruit, whole grains, beans and unsalted nuts.']
-        if features[3] >= 130: diet.append('Discuss your blood pressure with a clinician; choose lower-sodium foods.')
-        if features[4] >= 200: diet.append('Replace foods high in saturated fat with unsaturated fats and fiber-rich foods.')
-        if features[5]: diet.append('Discuss blood sugar with a clinician; choose water and fiber-rich foods over sugary drinks.')
-        exercise = ['Seek clinical guidance before starting or increasing exercise.'] if score >= 50 or features[8] or features[2] != 3 else ['If symptom-free and cleared for activity, gradually build up comfortable walking or other moderate activity.']
-        result = dict(prediction=int(prediction[0]), result_text=f'{score:g}% model-estimated score — {band}', score=score, band=band, diet=diet, exercise=exercise, features=features)
-        result.update(save(dict(zip(required_fields, features)),result))
+        result = dict(
+            prediction=int(prediction[0]),
+            result_text=f'{score:g}% model-estimated score — {band}',
+            score=score,
+            band=band,
+            features=features
+        )
+
+        result.update(
+            save(dict(zip(required_fields, features)), result)
+        )
         return jsonify(result), 200
 
     except (ValueError, TypeError, OverflowError):
