@@ -55,9 +55,11 @@ type Assessment = {
 };
 
 import TrendChart from './components/TrendChart';
-import { initialFormData, getCurrentPage, getInitialTheme, guidelines, healthTips } from './dashboard/config';
+import { initialFormData, getCurrentPage, getInitialTheme, healthTips } from './dashboard/config';
 import type { Page, Theme } from './dashboard/config';
 import DashboardSidebar from './components/dashboard/DashboardSidebar';
+import GuidelinesPage from './components/dashboard/pages/GuidelinesPage';
+import SettingsPage from './components/dashboard/pages/SettingsPage';
 import MobileDashboardHeader from './components/dashboard/MobileDashboardHeader';
 import {heading,disclaimer,summary} from './components/dashboard/dashboardUi';
 import './styles/dashboard.css';
@@ -1682,141 +1684,12 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'guidelines' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'Health Guidelines',
-                'Explore educational information for cardiovascular wellbeing.'
-              )}
-
-              <section className="cc-guideline-banner">
-                <div>
-                  <h2>Knowledge supports better care</h2>
-
-                  <p>
-                    Learn about cardiovascular health,
-                    lifestyle factors and preventive care.
-                  </p>
-                </div>
-
-                <i
-                  className="fas fa-book-medical"
-                  aria-hidden="true"
-                />
-              </section>
-
-              <div className="cc-category-filters">
-                {[
-                  'All',
-                  'Nutrition',
-                  'Lifestyle',
-                  'Prevention',
-                  'Awareness'
-                ].map(category => (
-                  <button
-                    type="button"
-                    key={category}
-                    className={
-                      guidelineCategory === category
-                        ? 'cc-filter-active'
-                        : ''
-                    }
-                    aria-pressed={
-                      guidelineCategory === category
-                    }
-                    onClick={() =>
-                      setGuidelineCategory(category)
-                    }
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-
-              <div className="cc-guideline-grid">
-
-                {guidelines
-                  .filter(
-                    item =>
-                      guidelineCategory === 'All' ||
-                      item.category === guidelineCategory
-                  )
-                  .map(item => {
-
-                    const isExpanded =
-                      expandedGuidelines.includes(
-                        item.id
-                      );
-
-                    return (
-                      <section
-                        className="health-panel cc-guideline-card"
-                        key={item.id}
-                      >
-                        <div className="cc-guideline-top">
-
-                          <div className="summary-icon">
-                            <i
-                              className={`fas ${item.icon}`}
-                            />
-                          </div>
-
-                          <span className="cc-tag">
-                            {item.category}
-                          </span>
-
-                        </div>
-
-                        <h3>{item.title}</h3>
-
-                        <p>{item.description}</p>
-
-                        {isExpanded && (
-                          <ul className="cc-guideline-details">
-                            {item.details.map(detail => (
-                              <li key={detail}>
-                                {detail}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        <button
-                          className="cc-text-button"
-                          type="button"
-                          aria-expanded={isExpanded}
-                          onClick={() =>
-                            setExpandedGuidelines(prev =>
-                              isExpanded
-                                ? prev.filter(
-                                    id => id !== item.id
-                                  )
-                                : [...prev, item.id]
-                            )
-                          }
-                        >
-                          {isExpanded
-                            ? 'Read Less'
-                            : 'Read More'}
-
-                          <i
-                            className={`fas ${
-                              isExpanded
-                                ? 'fa-chevron-up'
-                                : 'fa-chevron-down'
-                            }`}
-                          />
-                        </button>
-
-                      </section>
-                    );
-                  })}
-
-              </div>
-
-              {disclaimer}
-
-            </div>
+            <GuidelinesPage
+              guidelineCategory={guidelineCategory}
+              setGuidelineCategory={setGuidelineCategory}
+              expandedGuidelines={expandedGuidelines}
+              setExpandedGuidelines={setExpandedGuidelines}
+            />
           )}
 
           {/* =================================
@@ -1824,194 +1697,13 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'settings' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'Settings',
-                'Customize your application experience.'
-              )}
-
-              <section className="health-panel cc-settings">
-
-                <div className="health-panel-header">
-                  <div className="panel-icon">
-                    <i className="fas fa-palette" />
-                  </div>
-
-                  <div>
-                    <h2>Appearance</h2>
-
-                    <p>
-                      Choose your preferred application theme.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="cc-theme-options">
-
-                  <button
-                    type="button"
-                    className={`cc-theme-option ${
-                      theme === 'light'
-                        ? 'cc-theme-selected'
-                        : ''
-                    }`}
-                    aria-pressed={theme === 'light'}
-                    onClick={() => setTheme('light')}
-                  >
-                    <div className="cc-theme-preview cc-light-preview">
-                      <div />
-                      <span />
-                      <span />
-                    </div>
-
-                    <i className="fas fa-sun" />
-
-                    Light Mode
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`cc-theme-option ${
-                      theme === 'dark'
-                        ? 'cc-theme-selected'
-                        : ''
-                    }`}
-                    aria-pressed={theme === 'dark'}
-                    onClick={() => setTheme('dark')}
-                  >
-                    <div className="cc-theme-preview cc-dark-preview">
-                      <div />
-                      <span />
-                      <span />
-                    </div>
-
-                    <i className="fas fa-moon" />
-
-                    Dark Mode
-                  </button>
-
-                </div>
-
-                <p className="cc-muted">
-                  Your theme preference is saved on
-                  this browser.
-                </p>
-
-              </section>
-
-              <section className="health-panel cc-settings">
-
-                <div className="health-panel-header">
-
-                  <div className="panel-icon">
-                    <i className="fas fa-shield-alt" />
-                  </div>
-
-                  <div>
-                    <h2>Privacy and Session Data</h2>
-
-                    <p>
-                      Manage your saved assessment information.
-                    </p>
-                  </div>
-
-                </div>
-
-                <div className="cc-setting-row">
-                  <div>
-                    <strong>Assessment records</strong>
-
-                    <p>
-                      Saved in your account database
-                    </p>
-                  </div>
-
-                  <strong>{history.length}</strong>
-                </div>
-
-                <div className="cc-setting-row">
-                  <div>
-                    <strong>Clinical API</strong>
-
-                    <p>
-                      Submitted inputs are sent to the
-                      configured prediction service.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="cc-setting-row">
-                  <div>
-                    <strong>Downloaded reports</strong>
-
-                    <p>
-                      PDF files remain on your device
-                      after downloading.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="cc-danger-zone">
-
-                  <h3>Delete Assessment History</h3>
-
-                  <p>
-                    Remove current assessment history,
-                    BMI measurements and clinical inputs
-                    from the application.
-                    Downloaded PDFs are not deleted.
-                  </p>
-
-                  <button
-                    type="button"
-                    className="cc-button cc-danger-button"
-                    disabled={loading}
-                    onClick={clearSessionData}
-                  >
-                    <i className="fas fa-trash-alt" />
-                    Delete Assessment History
-                  </button>
-
-                </div>
-
-              </section>
-
-              <section className="health-panel cc-settings">
-
-                <div className="health-panel-header">
-                  <div className="panel-icon">
-                    <i className="fas fa-info-circle" />
-                  </div>
-
-                  <div>
-                    <h2>About CardioCare AI</h2>
-                    <p>Heart Health Platform</p>
-                  </div>
-                </div>
-
-                <div className="cc-about-brand">
-                  <i className="fas fa-heartbeat" />
-
-                  <h2>CardioCare AI</h2>
-
-                  <span>Version 1.0.0</span>
-                </div>
-
-                <p>
-                  CardioCare AI is an educational
-                  healthcare application combining
-                  machine learning-based heart disease
-                  risk screening, BMI assessment,
-                  clinical data visualization and
-                  downloadable reports.
-                </p>
-
-                {disclaimer}
-
-              </section>
-
-            </div>
+            <SettingsPage
+              theme={theme}
+              setTheme={setTheme}
+              assessmentCount={history.length}
+              loading={loading}
+              clearSessionData={clearSessionData}
+            />
           )}
 
         </div>
