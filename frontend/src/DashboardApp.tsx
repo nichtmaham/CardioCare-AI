@@ -44,12 +44,6 @@ ChartJS.register(
   ArcElement
 );
 
-type Assessment = {
-  id: string;
-  date: string;
-  input: typeof initialFormData;
-  result: PredictionResult;
-};
 
 import { initialFormData, getCurrentPage, getInitialTheme } from './dashboard/config';
 import type { Page, Theme } from './dashboard/config';
@@ -62,6 +56,10 @@ import HealthReportsPage from './components/dashboard/pages/HealthReportsPage';
 import PredictionHistoryPage from './components/dashboard/pages/PredictionHistoryPage';
 import DashboardOverviewPage from './components/dashboard/pages/DashboardOverviewPage';
 import HealthInsightsPage from './components/dashboard/pages/HealthInsightsPage';
+import type { Assessment } from './dashboard/assessment';
+import AssessmentTable from './components/dashboard/AssessmentTable';
+import EmptyAssessmentState from './components/dashboard/EmptyAssessmentState';
+import QuickActionCard from './components/dashboard/QuickActionCard';
 import MobileDashboardHeader from './components/dashboard/MobileDashboardHeader';
 import './styles/dashboard.css';
 
@@ -418,137 +416,31 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
 
   }, [history, historySearch, sortOrder]);
 
-  // =============================================
-  // UI HELPERS
-  // =============================================
-
-  const action = (
-    title: string,
-    detail: string,
-    page: Page,
-    icon: string
-  ) => (
-    <a
-      className="cc-action"
-      href={`#${page}`}
-      onClick={() => setMobileMenu(false)}
-    >
-      <div className="summary-icon">
-        <i
-          className={`fas ${icon}`}
-          aria-hidden="true"
-        />
-      </div>
-
-      <h3>{title}</h3>
-      <p>{detail}</p>
-
-      <span>
-        Open page
-        <i className="fas fa-arrow-right" />
-      </span>
-    </a>
+  // Shared presentation components; existing page callback contracts stay intact.
+  const action = (title: string, detail: string, page: Page, icon: string) => (
+    <QuickActionCard
+      title={title}
+      detail={detail}
+      page={page}
+      icon={icon}
+      onNavigate={() => setMobileMenu(false)}
+    />
   );
 
-  const empty = (
-    message: string,
-    icon = 'fa-clipboard-list'
-  ) => (
-    <div className="empty-state">
-      <div className="empty-state-icon">
-        <i className={`fas ${icon}`} />
-      </div>
-
-      <h4>No assessments yet</h4>
-
-      <p>{message}</p>
-
-      <a
-        href="#prediction"
-        className="cc-button"
-      >
-        Start Assessment
-      </a>
-    </div>
+  const empty = (message: string, icon = 'fa-clipboard-list') => (
+    <EmptyAssessmentState message={message} icon={icon} />
   );
 
-  const records = (
-    data: Assessment[],
-    reports = false
-  ) => (
-    data.length > 0 ? (
-      <div className="cc-table-wrap">
-        <table className="cc-table">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Age</th>
-              <th>Resting BP</th>
-              <th>Cholesterol</th>
-              <th>Model score</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {data.map(record => (
-              <tr key={record.id}>
-                <td>
-                  {new Date(
-                    record.date
-                  ).toLocaleString()}
-                </td>
-
-                <td>{record.input.Age}</td>
-
-                <td>
-                  {record.input.RestingBP}
-                </td>
-
-                <td>
-                  {record.input.Cholesterol}
-                </td>
-
-                <td>{record.result.score !== undefined ? `${record.result.score}%` : "—"}</td>
-                <td>
-                  <div className="cc-table-actions">
-                    <button
-                      className="cc-button"
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(record.id);
-                        window.location.hash =
-                          'reports';
-                      }}
-                    >
-                      <i className="fas fa-eye" />
-                      View
-                    </button>
-
-                    {reports && (
-                      <button
-                        className="cc-button"
-                        type="button"
-                        onClick={() =>
-                          void downloadReport(record)
-                        }
-                      >
-                        <i className="fas fa-download" />
-                        PDF
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    ) : (
-      empty(
-        'Your completed heart risk assessments will appear here.'
-      )
-    )
+  const records = (data: Assessment[], reports = false) => (
+    <AssessmentTable
+      data={data}
+      reports={reports}
+      onView={(id) => {
+        setSelectedId(id);
+        window.location.hash = 'reports';
+      }}
+      onDownload={downloadReport}
+    />
   );
 
   const chronologicalHistory =
