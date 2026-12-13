@@ -51,8 +51,7 @@ type Assessment = {
   result: PredictionResult;
 };
 
-import TrendChart from './components/TrendChart';
-import { initialFormData, getCurrentPage, getInitialTheme, healthTips } from './dashboard/config';
+import { initialFormData, getCurrentPage, getInitialTheme } from './dashboard/config';
 import type { Page, Theme } from './dashboard/config';
 import DashboardSidebar from './components/dashboard/DashboardSidebar';
 import GuidelinesPage from './components/dashboard/pages/GuidelinesPage';
@@ -61,8 +60,9 @@ import BMIPage from './components/dashboard/pages/BMIPage';
 import HeartPredictionPage from './components/dashboard/pages/HeartPredictionPage';
 import HealthReportsPage from './components/dashboard/pages/HealthReportsPage';
 import PredictionHistoryPage from './components/dashboard/pages/PredictionHistoryPage';
+import DashboardOverviewPage from './components/dashboard/pages/DashboardOverviewPage';
+import HealthInsightsPage from './components/dashboard/pages/HealthInsightsPage';
 import MobileDashboardHeader from './components/dashboard/MobileDashboardHeader';
-import {heading,disclaimer,summary} from './components/dashboard/dashboardUi';
 import './styles/dashboard.css';
 
 export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
@@ -594,273 +594,13 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'dashboard' && (
-            <div className="page-content fade-in">
-
-              <header className="cc-dashboard-heading">
-                <div>
-                  <h1>Health Dashboard</h1>
-                  <p>
-                    Welcome to your heart health overview
-                  </p>
-                </div>
-
-                <div className="cc-date-label">
-                  <i className="fas fa-calendar-alt" />
-
-                  {new Date().toLocaleDateString(
-                    undefined,
-                    {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric'
-                    }
-                  )}
-                </div>
-              </header>
-
-              <section className="welcome-banner">
-                <div className="banner-content">
-                  <span className="banner-label">
-                    YOUR HEART HEALTH COMPANION
-                  </span>
-
-                  <h2>
-                    Take charge of your heart health
-                  </h2>
-
-                  <p>
-                    Assess your risk, understand your
-                    clinical indicators and explore
-                    your health information.
-                  </p>
-
-                  <a
-                    href="#prediction"
-                    className="banner-btn"
-                  >
-                    Start Assessment
-
-                    <i className="fas fa-arrow-right" />
-                  </a>
-                </div>
-
-                <div
-                  className="ecg-illustration"
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 300 150">
-                    <defs>
-                      <pattern
-                        id="ecgGrid"
-                        width="20"
-                        height="20"
-                        patternUnits="userSpaceOnUse"
-                      >
-                        <path
-                          d="M20 0 L0 0 0 20"
-                          fill="none"
-                          stroke="rgba(255,255,255,.12)"
-                          strokeWidth="1"
-                        />
-                      </pattern>
-                    </defs>
-
-                    <rect
-                      width="300"
-                      height="150"
-                      fill="url(#ecgGrid)"
-                    />
-
-                    <path
-                      className="ecg-line"
-                      d="M0 80 H45 L55 65 L65 95
-                         L85 80 H105 L125 25
-                         L145 125 L165 65
-                         L180 80 H220 L230 65
-                         L240 80 H300"
-                      fill="none"
-                      stroke="#55D6D0"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              </section>
-
-              {/* Dynamic statistics */}
-
-              <div className="health-summary-grid">
-                {summary(
-                  'Latest Assessment',
-                  latest ? 'Completed' : '—',
-                  latest
-                    ? new Date(
-                        latest.date
-                      ).toLocaleDateString()
-                    : 'No assessment yet',
-                  'fa-heartbeat'
-                )}
-
-                {summary(
-                  'Body Mass Index',
-                  bmiResult
-                    ? bmiResult.bmi
-                    : '—',
-                  bmiResult
-                    ? bmiResult.category
-                    : 'Not calculated',
-                  'fa-weight'
-                )}
-
-                {summary(
-                  'Total Assessments',
-                  history.length,
-                  'Saved assessments',
-                  'fa-clipboard-check'
-                )}
-
-                {summary(
-                  'Available Reports',
-                  history.length,
-                  'Downloadable assessments',
-                  'fa-file-medical'
-                )}
-              </div>
-
-              <h2 className="dashboard-section-heading">
-                Quick Actions
-              </h2>
-
-              <div className="quick-actions-grid">
-                {action(
-                  'Heart Risk Assessment',
-                  'Run an AI-powered risk screening.',
-                  'prediction',
-                  'fa-heartbeat'
-                )}
-
-                {action(
-                  'BMI Calculator',
-                  'Calculate your body mass index.',
-                  'bmi',
-                  'fa-calculator'
-                )}
-
-                {action(
-                  'Health Reports',
-                  'Review and download assessments.',
-                  'reports',
-                  'fa-file-medical'
-                )}
-              </div>
-
-              <div className="dashboard-bottom-grid">
-
-                <section className="health-panel">
-                  <div className="dashboard-panel-heading">
-                    <h3>Recent Assessments</h3>
-
-                    <a
-                      className="view-all-link"
-                      href="#history"
-                    >
-                      View All
-                      <i className="fas fa-arrow-right" />
-                    </a>
-                  </div>
-
-                  {records(history.slice(0, 3))}
-                </section>
-
-                <section className="health-panel health-tips">
-                  <div className="dashboard-panel-heading">
-                    <h3>Heart Health Tips</h3>
-                  </div>
-
-                  {healthTips.map(tip => (
-                    <div
-                      className="health-tip-item"
-                      key={tip.title}
-                    >
-                      <i className={`fas ${tip.icon}`} />
-
-                      <div>
-                        <h4>{tip.title}</h4>
-                        <p>{tip.description}</p>
-                      </div>
-                    </div>
-                  ))}
-
-                  <a
-                    href="#guidelines"
-                    className="view-all-link"
-                  >
-                    Explore Guidelines
-                    <i className="fas fa-arrow-right" />
-                  </a>
-                </section>
-
-              </div>
-
-              <div className="dashboard-panel-heading">
-                <h3>Latest Clinical Measurements</h3>
-
-                <a
-                  className="view-all-link"
-                  href="#insights"
-                >
-                  Health Insights
-                  <i className="fas fa-arrow-right" />
-                </a>
-              </div>
-
-              <p className="cc-muted">
-                {latest
-                  ? 'Values from your latest submitted assessment.'
-                  : 'Complete an assessment to view recorded clinical inputs.'}
-              </p>
-
-              <div className="health-summary-grid">
-                {summary(
-                  'Max Heart Rate',
-                  latest
-                    ? latest.input.MaxHR
-                    : '—',
-                  'bpm · Recorded input',
-                  'fa-heartbeat'
-                )}
-
-                {summary(
-                  'Resting Blood Pressure',
-                  latest
-                    ? latest.input.RestingBP
-                    : '—',
-                  'mmHg · Recorded input',
-                  'fa-heart'
-                )}
-
-                {summary(
-                  'Cholesterol',
-                  latest
-                    ? latest.input.Cholesterol
-                    : '—',
-                  'mg/dL · Recorded input',
-                  'fa-tint'
-                )}
-
-                {summary(
-                  'Age',
-                  latest
-                    ? latest.input.Age
-                    : '—',
-                  'Years · Recorded input',
-                  'fa-user'
-                )}
-              </div>
-
-              {disclaimer}
-            </div>
+            <DashboardOverviewPage
+              latest={latest}
+              history={history}
+              bmiResult={bmiResult}
+              records={records}
+              action={action}
+            />
           )}
 
           {/* =================================
@@ -939,145 +679,15 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'insights' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'Health Insights',
-                'Explore recorded clinical measurements and assessment trends.'
-              )}
-
-              {latest ? (
-                <>
-
-                  <div className="health-summary-grid">
-
-                    {summary(
-                      'Max Heart Rate',
-                      latest.input.MaxHR,
-                      'bpm · Latest recorded input',
-                      'fa-heartbeat'
-                    )}
-
-                    {summary(
-                      'Resting Blood Pressure',
-                      latest.input.RestingBP,
-                      'mmHg · Latest recorded input',
-                      'fa-heart'
-                    )}
-
-                    {summary(
-                      'Cholesterol',
-                      latest.input.Cholesterol,
-                      'mg/dL · Latest recorded input',
-                      'fa-tint'
-                    )}
-
-                    {summary(
-                      'Body Mass Index',
-                      bmiResult
-                        ? bmiResult.bmi
-                        : '—',
-                      'Current calculator result',
-                      'fa-weight'
-                    )}
-
-                  </div>
-
-                  <div className="cc-info-box">
-                    <i className="fas fa-info-circle" />
-
-                    Charts display your submitted
-                    clinical inputs from up to the
-                    twelve most recent assessments.
-                    They do not provide a medical diagnosis
-                    or establish that a change is healthy
-                    or unhealthy.
-                  </div>
-
-                  <div className="cc-two cc-chart-grid">
-
-                    <TrendChart
-                      title="Resting Blood Pressure"
-                      unit="mmHg"
-                      color="#287D91"
-                      labels={chartLabels}
-                      values={
-                        chronologicalHistory.map(
-                          record =>
-                            record.input.RestingBP
-                        )
-                      }
-                    />
-
-                    <TrendChart
-                      title="Cholesterol"
-                      unit="mg/dL"
-                      color="#E5A83B"
-                      labels={chartLabels}
-                      values={
-                        chronologicalHistory.map(
-                          record =>
-                            record.input.Cholesterol
-                        )
-                      }
-                    />
-
-                    <TrendChart
-                      title="Maximum Heart Rate"
-                      unit="bpm"
-                      color="#2E9D78"
-                      labels={chartLabels}
-                      values={
-                        chronologicalHistory.map(
-                          record =>
-                            record.input.MaxHR
-                        )
-                      }
-                    />
-
-                    <TrendChart
-                      title="ST Depression"
-                      unit=""
-                      color="#D9534F"
-                      labels={chartLabels}
-                      values={
-                        chronologicalHistory.map(
-                          record =>
-                            record.input.Oldpeak
-                        )
-                      }
-                    />
-
-                  </div>
-
-                  <section className="health-panel cc-spaced-panel">
-                    <div className="dashboard-panel-heading">
-                      <h3>Assessment Comparison</h3>
-
-                      <a
-                        href="#history"
-                        className="view-all-link"
-                      >
-                        View History
-                      </a>
-                    </div>
-
-                    {records(history)}
-                  </section>
-
-                </>
-              ) : (
-                <section className="health-panel">
-                  {empty(
-                    'Complete an assessment to unlock your clinical measurement charts.',
-                    'fa-chart-line'
-                  )}
-                </section>
-              )}
-
-              {disclaimer}
-
-            </div>
+            <HealthInsightsPage
+              latest={latest}
+              history={history}
+              bmiResult={bmiResult}
+              chronologicalHistory={chronologicalHistory}
+              chartLabels={chartLabels}
+              records={records}
+              empty={empty}
+            />
           )}
 
           {/* =================================
