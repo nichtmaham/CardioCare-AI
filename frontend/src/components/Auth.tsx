@@ -9,6 +9,7 @@ import "../Pages/auth.css";
 
 interface AuthProps {
   onLogin: () => void;
+  initialMode?: 'login' | 'signup';
 }
 
 interface FormErrors {
@@ -17,8 +18,8 @@ interface FormErrors {
   password?: string;
 }
 
-export default function Auth({ onLogin }: AuthProps) {
-  const [signup, setSignup] = useState(false);
+export default function Auth({ onLogin, initialMode = 'login' }: AuthProps) {
+  const [signup, setSignup] = useState(initialMode === 'signup');
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
