@@ -21,10 +21,7 @@ import {
   Legend,
   ArcElement
 } from 'chart.js';
-import PredictionForm from './components/PredictionForm';
-import ResultView from './components/ResultView';
 import {api} from './controllers/Account';
-
 import { PatientInput } from './models/PatientInput';
 import { PredictionResult } from './models/PredictionResult';
 import { BMIResult } from './models/BMIResult';
@@ -60,6 +57,10 @@ import type { Page, Theme } from './dashboard/config';
 import DashboardSidebar from './components/dashboard/DashboardSidebar';
 import GuidelinesPage from './components/dashboard/pages/GuidelinesPage';
 import SettingsPage from './components/dashboard/pages/SettingsPage';
+import BMIPage from './components/dashboard/pages/BMIPage';
+import HeartPredictionPage from './components/dashboard/pages/HeartPredictionPage';
+import HealthReportsPage from './components/dashboard/pages/HealthReportsPage';
+import PredictionHistoryPage from './components/dashboard/pages/PredictionHistoryPage';
 import MobileDashboardHeader from './components/dashboard/MobileDashboardHeader';
 import {heading,disclaimer,summary} from './components/dashboard/dashboardUi';
 import './styles/dashboard.css';
@@ -867,309 +868,19 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'bmi' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'BMI Calculator',
-                'Calculate and understand your body mass index.'
-              )}
-
-              <div className="cc-two">
-
-                <section className="health-panel">
-
-                  <div className="health-panel-header">
-                    <div className="panel-icon">
-                      <i className="fas fa-ruler" />
-                    </div>
-
-                    <div>
-                      <h2>Your Measurements</h2>
-                      <p>
-                        Enter height and weight below.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="cc-measurement-icon">
-                    <i className="fas fa-user" />
-                  </div>
-
-                  <div className="cc-fields">
-                    <div className="form-group">
-                      <label htmlFor="bmi-height">
-                        Height (cm)
-                      </label>
-
-                      <input
-                        id="bmi-height"
-                        type="number"
-                        min="1"
-                        step="any"
-                        value={height}
-                        placeholder="Enter height in cm"
-                        onChange={e =>
-                          setHeight(e.target.value)
-                        }
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label htmlFor="bmi-weight">
-                        Weight (kg)
-                      </label>
-
-                      <input
-                        id="bmi-weight"
-                        type="number"
-                        min="1"
-                        step="any"
-                        value={weight}
-                        placeholder="Enter weight in kg"
-                        onChange={e =>
-                          setWeight(e.target.value)
-                        }
-                      />
-                    </div>
-                  </div>
-
-                  <div className="cc-info-box">
-                    <i className="fas fa-info-circle" />
-
-                    Your BMI updates automatically
-                    when both measurements are valid.
-                  </div>
-
-                  <button
-                    type="button"
-                    className="cc-button cc-outline-button"
-                    onClick={resetBMI}
-                  >
-                    <i className="fas fa-redo" />
-                    Reset Measurements
-                  </button>
-
-                </section>
-
-                <section className="health-panel cc-bmi">
-
-                  <h2>Your BMI Result</h2>
-
-                  {/* Dynamic BMI visualization */}
-
-                  <div className="cc-bmi-gauge">
-
-                    <svg viewBox="0 0 300 180">
-
-                      {bmiColors.map((color, i) => {
-                        const start =
-                          Math.PI - (i * Math.PI) / 4;
-
-                        const end =
-                          Math.PI -
-                          ((i + 1) * Math.PI) / 4;
-
-                        const r = 115;
-
-                        const x1 =
-                          150 + r * Math.cos(start);
-
-                        const y1 =
-                          150 - r * Math.sin(start);
-
-                        const x2 =
-                          150 + r * Math.cos(end);
-
-                        const y2 =
-                          150 - r * Math.sin(end);
-
-                        return (
-                          <path
-                            key={color}
-                            d={`M ${x1} ${y1}
-                              A ${r} ${r} 0 0 1
-                              ${x2} ${y2}`}
-                            fill="none"
-                            stroke={color}
-                            strokeWidth="18"
-                            opacity={
-                              bmiCategory === -1 ||
-                              bmiCategory === i
-                                ? 1
-                                : 0.3
-                            }
-                          />
-                        );
-                      })}
-
-                      {bmiCategory >= 0 && (
-                        <g>
-                          <line
-                            x1="150"
-                            y1="150"
-                            x2={
-                              150 +
-                              91 *
-                                Math.cos(
-                                  Math.PI -
-                                    ((bmiCategory + 0.5) *
-                                      Math.PI) /
-                                      4
-                                )
-                            }
-                            y2={
-                              150 -
-                              91 *
-                                Math.sin(
-                                  Math.PI -
-                                    ((bmiCategory + 0.5) *
-                                      Math.PI) /
-                                      4
-                                )
-                            }
-                            stroke="var(--text-color)"
-                            strokeWidth="4"
-                            strokeLinecap="round"
-                          />
-
-                          <circle
-                            cx="150"
-                            cy="150"
-                            r="8"
-                            fill="var(--text-color)"
-                          />
-                        </g>
-                      )}
-
-                      <text
-                        x="150"
-                        y="85"
-                        textAnchor="middle"
-                        fontSize="12"
-                        fill="var(--light-text)"
-                      >
-                        BMI Category
-                      </text>
-
-                      <text
-                        x="150"
-                        y="118"
-                        textAnchor="middle"
-                        fontSize="27"
-                        fontWeight="700"
-                        fill={bmiColor}
-                      >
-                        {validBMI && bmiNumber !== null
-                          ? bmiNumber.toFixed(1)
-                          : '—'}
-                      </text>
-
-                    </svg>
-                  </div>
-
-                  <div
-                    className="cc-category-label"
-                    style={{
-                      color: bmiColor,
-                      borderColor: bmiColor
-                    }}
-                  >
-                    {bmiResult
-                      ? bmiResult.category
-                      : 'Awaiting measurements'}
-                  </div>
-
-                  <div className="cc-scale">
-                    {[
-                      ['Underweight', '< 18.5'],
-                      ['Healthy range', '18.5–24.9'],
-                      ['Overweight', '25–29.9'],
-                      ['Obesity', '30+']
-                    ].map(([label, range], i) => (
-                      <span
-                        key={label}
-                        style={{
-                          borderColor: bmiColors[i],
-                          fontWeight:
-                            bmiCategory === i
-                              ? 700
-                              : 400
-                        }}
-                      >
-                        {label}
-                        <br />
-                        {range}
-                      </span>
-                    ))}
-                  </div>
-
-                  <p className="cc-muted">
-                    The gauge highlights a BMI category,
-                    rather than showing a continuous
-                    measurement scale.
-                  </p>
-
-                </section>
-
-              </div>
-
-              <section className="health-panel cc-spaced-panel">
-                <div className="dashboard-panel-heading">
-                  <h3>Adult BMI Reference Ranges</h3>
-                </div>
-
-                <div className="cc-bmi-reference">
-                  {[
-                    ['Underweight', 'Below 18.5'],
-                    ['Healthy weight range', '18.5–24.9'],
-                    ['Overweight', '25.0–29.9'],
-                    ['Obesity', '30.0 and above']
-                  ].map(([label, range], i) => (
-                    <div
-                      key={label}
-                      className={`cc-range-row ${
-                        bmiCategory === i
-                          ? 'cc-range-selected'
-                          : ''
-                      }`}
-                    >
-                      <span
-                        className="cc-color-dot"
-                        style={{
-                          background: bmiColors[i]
-                        }}
-                      />
-
-                      <strong>{label}</strong>
-
-                      <span>{range}</span>
-
-                      {bmiCategory === i && (
-                        <i className="fas fa-check-circle" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="cc-formula-box">
-                  <strong>BMI Formula</strong>
-
-                  <p>
-                    BMI = Weight (kg) ÷ Height (m)²
-                  </p>
-                </div>
-
-                <p className="cc-muted">
-                  BMI is a screening measure, not a
-                  diagnosis. These common adult categories
-                  are not intended for children or pregnancy.
-                  BMI alone cannot determine cardiovascular
-                  health.
-                </p>
-              </section>
-
-              {disclaimer}
-            </div>
+            <BMIPage
+              height={height}
+              setHeight={setHeight}
+              weight={weight}
+              setWeight={setWeight}
+              bmiResult={bmiResult}
+              bmiNumber={bmiNumber}
+              validBMI={validBMI}
+              bmiCategory={bmiCategory}
+              bmiColors={bmiColors}
+              bmiColor={bmiColor}
+              resetBMI={resetBMI}
+            />
           )}
 
           {/* =================================
@@ -1177,161 +888,18 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'prediction' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'Heart Disease Risk Assessment',
-                'AI-powered screening using clinical information.'
-              )}
-
-              <div className="cc-step-grid">
-                {[
-                  ['1', 'Enter Information'],
-                  ['2', 'Run Assessment'],
-                  ['3', 'Review Result']
-                ].map(([number, title]) => (
-                  <div
-                    className="cc-step"
-                    key={number}
-                  >
-                    <span>{number}</span>
-                    <strong>{title}</strong>
-                  </div>
-                ))}
-              </div>
-
-              {disclaimer}
-
-              <section className="health-panel">
-
-                <div className="health-panel-header">
-                  <div className="panel-icon">
-                    <i className="fas fa-heartbeat" />
-                  </div>
-
-                  <div>
-                    <h2>Clinical Information</h2>
-
-                    <p>
-                      Complete all eleven clinical parameters.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="cc-info-box">
-                  <i className="fas fa-info-circle" />
-
-                  Initial values are examples.
-                  Replace them with actual clinical
-                  information before running an assessment.
-                </div>
-
-                <PredictionForm
-                  formData={formData}
-                  onChange={handleChange}
-                  onSubmit={handleSubmit}
-                  loading={loading}
-                />
-
-                {error && (
-                  <div
-                    role="alert"
-                    className="cc-error-box"
-                  >
-                    <i className="fas fa-exclamation-circle" />
-                    {error}
-                  </div>
-                )}
-
-                {loading && (
-                  <div
-                    className="cc-loading"
-                    role="status"
-                  >
-                    <div className="cc-spinner" />
-                    Processing clinical information...
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  className="cc-button cc-outline-button"
-                  disabled={loading}
-                  onClick={() => {
-                    setFormData({
-                      ...initialFormData
-                    });
-                    setError('');
-                  }}
-                >
-                  <i className="fas fa-redo" />
-                  Restore Example Inputs
-                </button>
-
-              </section>
-
-              {latest ? (
-                <section className="cc-result">
-
-                  <div className="dashboard-panel-heading">
-                    <h3>Latest Assessment Result</h3>
-
-                    <span className="cc-muted">
-                      {new Date(
-                        latest.date
-                      ).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <p className="cc-muted">
-                    This result corresponds to the
-                    submitted clinical inputs, not
-                    subsequent edits to the form.
-                  </p>
-
-                  <ResultView
-                    result={latest.result}
-                    formData={latest.input}
-                    theme={theme}
-                    onDownloadReport={() =>
-                      downloadReport(latest)
-                    }
-                  />
-
-                  <div className="cc-result-actions">
-                    <a
-                      href="#reports"
-                      className="cc-button"
-                    >
-                      View Health Reports
-                    </a>
-
-                    <a
-                      href="#insights"
-                      className="cc-button cc-outline-button"
-                    >
-                      View Health Insights
-                    </a>
-                  </div>
-                </section>
-              ) : (
-                <section className="health-panel cc-spaced-panel">
-                  <div className="empty-state">
-                    <div className="empty-state-icon">
-                      <i className="fas fa-heartbeat" />
-                    </div>
-
-                    <h4>Assessment Result</h4>
-
-                    <p>
-                      Your prediction result will appear
-                      here after a successful assessment.
-                    </p>
-                  </div>
-                </section>
-              )}
-
-            </div>
+            <HeartPredictionPage
+              formData={formData}
+              setFormData={setFormData}
+              handleChange={handleChange}
+              handleSubmit={handleSubmit}
+              loading={loading}
+              error={error}
+              setError={setError}
+              latest={latest}
+              theme={theme}
+              downloadReport={downloadReport}
+            />
           )}
 
           {/* =================================
@@ -1339,105 +907,15 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'reports' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'My Health Reports',
-                'Review and download your clinical assessment reports.'
-              )}
-
-              <div className="health-summary-grid">
-                {summary(
-                  'Available Reports',
-                  history.length,
-                  'Saved assessments',
-                  'fa-file-medical'
-                )}
-
-                {summary(
-                  'Latest Assessment',
-                  latest
-                    ? new Date(
-                        latest.date
-                      ).toLocaleDateString()
-                    : '—',
-                  'Most recent assessment',
-                  'fa-calendar-check'
-                )}
-
-                {summary(
-                  'Report Format',
-                  'PDF',
-                  'Downloadable report',
-                  'fa-file-pdf'
-                )}
-
-                {summary(
-                  'Data Storage',
-                  'Session',
-                  'Temporary records',
-                  'fa-shield-alt'
-                )}
-              </div>
-
-              <section className="health-panel">
-
-                <div className="dashboard-panel-heading">
-                  <h3>Available Health Reports</h3>
-
-                  <span className="cc-muted">
-                    {history.length} report(s)
-                  </span>
-                </div>
-
-                {records(history, true)}
-
-              </section>
-
-              {selected && (
-                <section className="cc-result">
-
-                  <div className="dashboard-panel-heading">
-                    <h3>Report Preview</h3>
-
-                    <select
-                      aria-label="Select assessment"
-                      className="cc-report-select"
-                      value={selected.id}
-                      onChange={e =>
-                        setSelectedId(
-                          e.target.value
-                        )
-                      }
-                    >
-                      {history.map(record => (
-                        <option
-                          value={record.id}
-                          key={record.id}
-                        >
-                          {new Date(
-                            record.date
-                          ).toLocaleString()}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <ResultView
-                    result={selected.result}
-                    formData={selected.input}
-                    theme={theme}
-                    onDownloadReport={() =>
-                      downloadReport(selected)
-                    }
-                  />
-
-                </section>
-              )}
-
-              {disclaimer}
-
-            </div>
+            <HealthReportsPage
+              history={history}
+              latest={latest}
+              selected={selected}
+              setSelectedId={setSelectedId}
+              records={records}
+              downloadReport={downloadReport}
+              theme={theme}
+            />
           )}
 
           {/* =================================
@@ -1445,92 +923,15 @@ export default function DashboardApp({onLogout}:{onLogout:()=>void}) {
               ================================= */}
 
           {activePage === 'history' && (
-            <div className="page-content fade-in">
-
-              {heading(
-                'Prediction History',
-                'Explore your completed heart risk assessments.'
-              )}
-
-              <section className="health-panel">
-
-                <div className="dashboard-panel-heading">
-                  <h3>Assessment Records</h3>
-
-                  <span className="cc-muted">
-                    {history.length} assessment(s)
-                  </span>
-                </div>
-
-                <div className="cc-filter-bar">
-
-                  <div className="cc-search-box">
-                    <i className="fas fa-search" />
-
-                    <input
-                      aria-label="Search assessments"
-                      type="search"
-                      placeholder="Search date or clinical values..."
-                      value={historySearch}
-                      onChange={e =>
-                        setHistorySearch(e.target.value)
-                      }
-                    />
-                  </div>
-
-                  <select
-                    aria-label="Sort assessments"
-                    value={sortOrder}
-                    onChange={e =>
-                      setSortOrder(e.target.value)
-                    }
-                  >
-                    <option value="newest">
-                      Newest first
-                    </option>
-
-                    <option value="oldest">
-                      Oldest first
-                    </option>
-                  </select>
-
-                </div>
-
-                {history.length > 0 &&
-                 filteredHistory.length === 0 ? (
-                  <div className="empty-state">
-                    <h4>No matching assessments</h4>
-
-                    <p>
-                      Try a different search term.
-                    </p>
-
-                    <button
-                      type="button"
-                      className="cc-button"
-                      onClick={() =>
-                        setHistorySearch('')
-                      }
-                    >
-                      Clear Search
-                    </button>
-                  </div>
-                ) : (
-                  records(filteredHistory)
-                )}
-
-              </section>
-
-              <div className="cc-info-box">
-                <i className="fas fa-shield-alt" />
-
-                Assessment records are saved in the database
-                for your account.
-                Reloading the application preserves them.
-                Download any reports you wish to retain.
-              </div>
-
-            </div>
+            <PredictionHistoryPage
+              history={history}
+              filteredHistory={filteredHistory}
+              historySearch={historySearch}
+              setHistorySearch={setHistorySearch}
+              sortOrder={sortOrder}
+              setSortOrder={setSortOrder}
+              records={records}
+            />
           )}
 
           {/* =================================
