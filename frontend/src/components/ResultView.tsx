@@ -1,5 +1,6 @@
 
 import React from 'react';
+import 'chart.js/auto';
 import { Bar, Radar } from 'react-chartjs-2';
 import { PredictionResult } from '../models/PredictionResult';
 

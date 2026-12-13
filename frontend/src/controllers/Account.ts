@@ -1,8 +1,33 @@
-const base = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:5000' : '');
-export const authHeader = () => ({Authorization: `Bearer ${sessionStorage.getItem('cardiocare-token') || ''}`});
-export async function api(path: string, method='GET', data?: unknown) {
-  const r = await fetch(`${base}/api/${path}`, {method, headers: {...authHeader(), 'Content-Type':'application/json'}, ...(data === undefined ? {} : {body:JSON.stringify(data)})});
-  const body = await r.json();
-  if (!r.ok) throw new Error(body.error || 'Request failed');
+
+import {
+  apiUrl,
+  jsonHeaders
+} from '../services/apiConfig';
+
+// Preserve existing imports that may use authHeader from Account.
+export { authHeader } from '../services/apiConfig';
+
+/**
+ * Sends account-related API requests to Flask.
+ */
+export async function api(
+  path: string,
+  method: string = 'GET',
+  data?: unknown
+): Promise<any> {
+  const response = await fetch(apiUrl(path), {
+    method,
+    headers: jsonHeaders(),
+    ...(data === undefined
+      ? {}
+      : { body: JSON.stringify(data) })
+  });
+
+  const body = await response.json();
+
+  if (!response.ok) {
+    throw new Error(body.error || 'Request failed');
+  }
+
   return body;
 }
